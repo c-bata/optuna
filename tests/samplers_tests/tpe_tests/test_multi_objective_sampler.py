@@ -12,6 +12,7 @@ import pytest
 import optuna
 from optuna.samplers import _tpe
 from optuna.samplers import TPESampler
+import optuna.samplers._tpe.sampler
 
 
 class MockSystemAttr:

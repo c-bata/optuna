@@ -287,7 +287,7 @@ def test_get_pareto_front_info_invalid_target_values(
     with pytest.raises(ValueError):
         _get_pareto_front_info(
             study=study,
-            targets=lambda t: t.values[0],
+            targets=lambda t: t.values[0],  # ty: ignore[invalid-argument-type,not-subscriptable]
             include_dominated_trials=include_dominated_trials,
             constraints_func=constraints_func,
         )

@@ -7,11 +7,11 @@ import numpy as np
 
 
 if TYPE_CHECKING:
-    import sklearn.tree
+    from sklearn.tree._tree import Tree
 
 
 class _FanovaTree:
-    def __init__(self, tree: "sklearn.tree._tree.Tree", search_spaces: np.ndarray) -> None:
+    def __init__(self, tree: "Tree", search_spaces: np.ndarray) -> None:
         assert search_spaces.shape[0] == tree.n_features
         assert search_spaces.shape[1] == 2
 

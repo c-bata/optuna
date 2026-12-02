@@ -75,6 +75,7 @@ def convert_positional_args(
             f"{set(previous_positional_arg_names)} is not a subset of"
             f" {set(signature(func).parameters)}"
         )
+        func_name = func.__name__  # ty: ignore[missing-attribute]
 
         @wraps(func)
         def converter_wrapper(*args: Any, **kwargs: Any) -> "_T":
@@ -85,14 +86,14 @@ def convert_positional_args(
             if len(inferred_kwargs) > len(positional_arg_names):
                 expected_kwds = set(inferred_kwargs) - set(positional_arg_names)
                 warning_messages.append(
-                    f"{func.__name__}() got {expected_kwds} as positional arguments "
+                    f"{func_name}() got {expected_kwds} as positional arguments "
                     "but they were expected to be given as keyword arguments."
                 )
 
                 if deprecated_version or removed_version:
                     warning_messages.append(
                         f"Positional arguments {previous_positional_arg_names} "
-                        f"in {func.__name__}() have been deprecated since "
+                        f"in {func_name}() have been deprecated since "
                         f"v{deprecated_version}. They will be replaced with "
                         f"the corresponding keyword arguments in "
                         f"v{removed_version}, so please use the keyword "
@@ -108,7 +109,7 @@ def convert_positional_args(
 
             if len(args) > len(previous_positional_arg_names):
                 raise TypeError(
-                    f"{func.__name__}() takes {len(previous_positional_arg_names)} positional"
+                    f"{func_name}() takes {len(previous_positional_arg_names)} positional"
                     f" arguments but {len(args)} were given."
                 )
 
@@ -118,12 +119,12 @@ def convert_positional_args(
                 # keyword arguments, raise TypeError as follows by imitating the Python standard
                 # behavior
                 raise TypeError(
-                    f"{func.__name__}() got multiple values for arguments {duplicated_kwds}."
+                    f"{func_name}() got multiple values for arguments {duplicated_kwds}."
                 )
 
             kwargs.update(inferred_kwargs)
 
-            return func(**kwargs)  # type: ignore[call-arg]
+            return func(**kwargs)  # type: ignore[call-arg]  # ty: ignore[missing-argument]
 
         return converter_wrapper
 

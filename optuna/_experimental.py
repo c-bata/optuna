@@ -69,7 +69,7 @@ def experimental_func(
         indent = _get_docstring_indent(func.__doc__)
         func.__doc__ = func.__doc__.strip() + textwrap.indent(note, indent) + indent
 
-        _name = name or f"{func.__module__}.{func.__qualname__}"
+        _name = name or f"{func.__module__}.{func.__qualname__}"  # ty: ignore[missing-attribute]
 
         @functools.wraps(func)
         def wrapper(*args: Any, **kwargs: Any) -> FT:

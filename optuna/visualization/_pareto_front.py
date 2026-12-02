@@ -289,6 +289,7 @@ def _get_pareto_front_info(
 
 
 def _targets_default(trial: FrozenTrial) -> Sequence[float]:
+    assert trial.values is not None
     return trial.values
 
 

@@ -53,7 +53,7 @@ def test_study_optimize_with_single_search_space() -> None:
 
     # Test a non-existing parameter name in the grid.
     search_space = {"a": list(range(0, 100, 20))}
-    study = optuna.create_study(sampler=samplers.GridSampler(search_space))  # type: ignore
+    study = optuna.create_study(sampler=samplers.GridSampler(search_space))
     with pytest.raises(ValueError):
         study.optimize(objective)
 
@@ -65,7 +65,7 @@ def test_study_optimize_with_single_search_space() -> None:
         "d": [0],
         "e": [0.1],
     }
-    study = optuna.create_study(sampler=samplers.GridSampler(search_space))  # type: ignore
+    study = optuna.create_study(sampler=samplers.GridSampler(search_space))
     with pytest.warns(UserWarning):
         study.optimize(objective)
 

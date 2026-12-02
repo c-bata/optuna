@@ -294,6 +294,7 @@ def test_upgrade_multi_objective_optimization(optuna_version: str) -> None:
                 assert -5 <= trial.params["x"] <= 5
                 assert 0 <= trial.params["y"] <= 10
                 assert trial.params["z"] in (-5, 0, 5)
+                assert trial.values is not None
                 assert -5 <= trial.values[0] < 5
                 assert 0 <= trial.values[1] <= 150
             assert study.user_attrs["d"] == 3

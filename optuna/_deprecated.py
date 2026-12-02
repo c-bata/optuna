@@ -103,7 +103,7 @@ def deprecated_func(
             """
 
             message = _DEPRECATION_WARNING_TEMPLATE.format(
-                name=(name if name is not None else func.__name__),
+                name=(name if name is not None else func.__name__),  # ty: ignore[missing-attribute]
                 d_ver=deprecated_version,
                 r_ver=removed_version,
             )

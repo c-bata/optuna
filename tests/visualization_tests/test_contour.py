@@ -41,7 +41,7 @@ def _create_study_with_failed_trial() -> Study:
 
 def _create_study_with_log_scale_and_str_category_2d() -> Study:
     study = create_study()
-    distributions = {
+    distributions: dict[str, BaseDistribution] = {
         "param_a": FloatDistribution(1e-7, 1e-2, log=True),
         "param_b": CategoricalDistribution(["100", "101"]),
     }
@@ -60,7 +60,7 @@ def _create_study_with_log_scale_and_str_category_2d() -> Study:
 
 def _create_study_with_log_scale_and_str_category_3d() -> Study:
     study = create_study()
-    distributions = {
+    distributions: dict[str, BaseDistribution] = {
         "param_a": FloatDistribution(1e-7, 1e-2, log=True),
         "param_b": CategoricalDistribution(["100", "101"]),
         "param_c": CategoricalDistribution(["one", "two"]),
@@ -103,7 +103,7 @@ def _create_study_mixture_category_types() -> Study:
 
 def _create_study_with_overlapping_params(direction: Literal["minimize", "maximize"]) -> Study:
     study = create_study(direction=direction)
-    distributions = {
+    distributions: dict[str, BaseDistribution] = {
         "param_a": FloatDistribution(1.0, 2.0),
         "param_b": CategoricalDistribution(["100", "101"]),
         "param_c": CategoricalDistribution(["foo", "bar"]),
@@ -556,7 +556,7 @@ def test_get_contour_info_nonfinite_multiobjective(objective: int, value: float)
     info = _get_contour_info(
         study,
         params=["param_b", "param_d"],
-        target=lambda t: t.values[objective],
+        target=lambda t: t.values[objective],  # ty: ignore[not-subscriptable]
         target_name="Target Name",
     )
     assert info == _ContourInfo(

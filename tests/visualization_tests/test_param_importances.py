@@ -264,7 +264,7 @@ def test_multi_objective_trial_with_infinite_value_ignored(
         study,
         evaluator=evaluator,
         params=None,
-        target=lambda t: t.values[target_idx],
+        target=lambda t: t.values[target_idx],  # ty: ignore[not-subscriptable]
         target_name=target_name,
     )
 
@@ -286,7 +286,7 @@ def test_multi_objective_trial_with_infinite_value_ignored(
         study,
         evaluator=evaluator,
         params=None,
-        target=lambda t: t.values[target_idx],
+        target=lambda t: t.values[target_idx],  # ty: ignore[not-subscriptable]
         target_name=target_name,
     )
 

@@ -10,6 +10,7 @@ from optuna._gp.search_space import _ScaleType
 from optuna._gp.search_space import _unnormalize_one_param
 from optuna._gp.search_space import SearchSpace
 from optuna._transform import _SearchSpaceTransform
+from optuna.distributions import BaseDistribution
 
 
 @pytest.mark.parametrize(
@@ -114,7 +115,7 @@ def test_sample_normalized_params() -> None:
 
 
 def test_get_search_space_and_normalized_params_no_categorical() -> None:
-    optuna_search_space = {
+    optuna_search_space: dict[str, BaseDistribution] = {
         "a": optuna.distributions.FloatDistribution(0.0, 10.0),
         "b": optuna.distributions.IntDistribution(0, 10),
         "c": optuna.distributions.FloatDistribution(1.0, 10.0, log=True),
@@ -149,7 +150,7 @@ def test_get_search_space_and_normalized_params_no_categorical() -> None:
     )
     assert np.all(search_space._steps == np.array([0.0, 1.0, 0.0, 1.0, 1.0]))
 
-    non_categorical_search_space = {
+    non_categorical_search_space: dict[str, BaseDistribution] = {
         param: dist
         for param, dist in optuna_search_space.items()
         if not isinstance(dist, optuna.distributions.CategoricalDistribution)
@@ -166,7 +167,7 @@ def test_get_search_space_and_normalized_params_no_categorical() -> None:
 
 
 def test_get_untransform_search_space() -> None:
-    optuna_search_space = {
+    optuna_search_space: dict[str, BaseDistribution] = {
         "a": optuna.distributions.FloatDistribution(0.0, 10.0),
         "b": optuna.distributions.IntDistribution(0, 9),
         "c": optuna.distributions.FloatDistribution(2.0**0, 2.0**10, log=True),

@@ -4,6 +4,7 @@ import datetime
 import enum
 import math
 from typing import Any
+from typing import TYPE_CHECKING
 
 from sqlalchemy import asc
 from sqlalchemy import case
@@ -31,13 +32,14 @@ except ImportError:
     # TODO(c-bata): Remove this after dropping support for SQLAlchemy v1.3 or prior.
     from sqlalchemy.ext.declarative import declarative_base
 
-try:
-    from sqlalchemy.orm import mapped_column
-
-    _Column = mapped_column
-except ImportError:
-    # TODO(Shinichi): Remove this after dropping support for SQLAlchemy<2.0.
-    from sqlalchemy import Column as _Column  # type: ignore[assignment]
+if TYPE_CHECKING:
+    from sqlalchemy.orm import mapped_column as _Column
+else:
+    try:
+        from sqlalchemy.orm import mapped_column as _Column
+    except ImportError:
+        # TODO(Shinichi): Remove this after dropping support for SQLAlchemy<2.0.
+        from sqlalchemy import Column as _Column
 
 # Don't modify this version number anymore.
 # The schema management functionality has been moved to alembic.
@@ -104,7 +106,7 @@ class StudyDirectionModel(BaseModel):
 
     @classmethod
     def where_study_id(cls, study_id: int, session: orm.Session) -> list["StudyDirectionModel"]:
-        return session.query(cls).filter(cls.study_id == study_id).all()
+        return session.query(StudyDirectionModel).filter(cls.study_id == study_id).all()
 
 
 class StudyUserAttributeModel(BaseModel):
@@ -136,7 +138,7 @@ class StudyUserAttributeModel(BaseModel):
     def where_study_id(
         cls, study_id: int, session: orm.Session
     ) -> list["StudyUserAttributeModel"]:
-        return session.query(cls).filter(cls.study_id == study_id).all()
+        return session.query(StudyUserAttributeModel).filter(cls.study_id == study_id).all()
 
 
 class StudySystemAttributeModel(BaseModel):
@@ -168,7 +170,7 @@ class StudySystemAttributeModel(BaseModel):
     def where_study_id(
         cls, study_id: int, session: orm.Session
     ) -> list["StudySystemAttributeModel"]:
-        return session.query(cls).filter(cls.study_id == study_id).all()
+        return session.query(StudySystemAttributeModel).filter(cls.study_id == study_id).all()
 
 
 class TrialModel(BaseModel):
@@ -368,7 +370,7 @@ class TrialUserAttributeModel(BaseModel):
     def where_trial_id(
         cls, trial_id: int, session: orm.Session
     ) -> list["TrialUserAttributeModel"]:
-        return session.query(cls).filter(cls.trial_id == trial_id).all()
+        return session.query(TrialUserAttributeModel).filter(cls.trial_id == trial_id).all()
 
 
 class TrialSystemAttributeModel(BaseModel):
@@ -400,7 +402,7 @@ class TrialSystemAttributeModel(BaseModel):
     def where_trial_id(
         cls, trial_id: int, session: orm.Session
     ) -> list["TrialSystemAttributeModel"]:
-        return session.query(cls).filter(cls.trial_id == trial_id).all()
+        return session.query(TrialSystemAttributeModel).filter(cls.trial_id == trial_id).all()
 
 
 class TrialParamModel(BaseModel):
@@ -442,7 +444,7 @@ class TrialParamModel(BaseModel):
 
     @classmethod
     def where_trial_id(cls, trial_id: int, session: orm.Session) -> list["TrialParamModel"]:
-        trial_params = session.query(cls).filter(cls.trial_id == trial_id).all()
+        trial_params = session.query(TrialParamModel).filter(cls.trial_id == trial_id).all()
 
         return trial_params
 
@@ -503,7 +505,10 @@ class TrialValueModel(BaseModel):
     @classmethod
     def where_trial_id(cls, trial_id: int, session: orm.Session) -> list["TrialValueModel"]:
         trial_values = (
-            session.query(cls).filter(cls.trial_id == trial_id).order_by(cls.objective.asc()).all()
+            session.query(TrialValueModel)
+            .filter(cls.trial_id == trial_id)
+            .order_by(cls.objective.asc())
+            .all()
         )
 
         return trial_values
@@ -580,7 +585,9 @@ class TrialIntermediateValueModel(BaseModel):
     def where_trial_id(
         cls, trial_id: int, session: orm.Session
     ) -> list["TrialIntermediateValueModel"]:
-        trial_intermediate_values = session.query(cls).filter(cls.trial_id == trial_id).all()
+        trial_intermediate_values = (
+            session.query(TrialIntermediateValueModel).filter(cls.trial_id == trial_id).all()
+        )
 
         return trial_intermediate_values
 

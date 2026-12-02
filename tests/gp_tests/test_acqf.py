@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Any
+
 import numpy as np
 import pytest
 import torch
@@ -14,7 +16,7 @@ def verify_eval_acqf(x: np.ndarray, acqf: acqf_module.BaseAcquisitionFunc) -> No
     x_tensor = torch.from_numpy(x)
     x_tensor.requires_grad_(True)
     acqf_value = acqf.eval_acqf(x_tensor)
-    acqf_value.sum().backward()  # type: ignore
+    acqf_value.sum().backward()
     acqf_grad = x_tensor.grad
     assert acqf_grad is not None
     assert acqf_value.shape == x.shape[:-1]
@@ -67,13 +69,13 @@ def test_eval_acqf(
     search_space: SearchSpace,
 ) -> None:
     Y = np.array([1.0, 2.0, 3.0])
-    kwargs = dict(gpr=get_gpr(Y), search_space=search_space)
+    kwargs: dict[str, Any] = dict(gpr=get_gpr(Y), search_space=search_space)
     if acqf_cls in [acqf_module.LCB, acqf_module.UCB]:
         kwargs.update(beta=2.0)
     else:
         kwargs.update(threshold=np.max(Y))
 
-    verify_eval_acqf(x, acqf_cls(**kwargs))  # type: ignore[arg-type]
+    verify_eval_acqf(x, acqf_cls(**kwargs))
 
 
 @parametrized_x

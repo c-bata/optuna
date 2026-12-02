@@ -70,12 +70,12 @@ def test_run_trial_automatically_fail(storage_mode: str, caplog: LogCaptureFixtu
         assert frozen_trial.state == TrialState.FAIL
         assert frozen_trial.value is None
 
-        frozen_trial_id = _optimize._run_trial(study, lambda _: None, catch=())  # type: ignore[arg-type,return-value] # noqa: E501
+        frozen_trial_id = _optimize._run_trial(study, lambda _: None, catch=())  # ty: ignore[invalid-argument-type] # noqa: E501
         frozen_trial = study._storage.get_trial(frozen_trial_id)
         assert frozen_trial.state == TrialState.FAIL
         assert frozen_trial.value is None
 
-        frozen_trial_id = _optimize._run_trial(study, lambda _: object(), catch=())  # type: ignore[arg-type,return-value] # noqa: E501
+        frozen_trial_id = _optimize._run_trial(study, lambda _: object(), catch=())  # ty: ignore[invalid-argument-type] # noqa: E501
         frozen_trial = study._storage.get_trial(frozen_trial_id)
         assert frozen_trial.state == TrialState.FAIL
         assert frozen_trial.value is None

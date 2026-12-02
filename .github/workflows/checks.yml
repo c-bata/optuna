@@ -45,5 +45,7 @@ jobs:
       run: |
         uv run ruff check .
         uv run ruff format . --check --diff
-    - name: mypy
-      run: uv run mypy .
+    - name: ty
+      # Optional dependencies are not installed here, so `type: ignore` comments for them
+      # look unused. They are checked in checks-optional.yaml instead.
+      run: uv run ty check --ignore unused-ignore-comment --ignore unused-type-ignore-comment

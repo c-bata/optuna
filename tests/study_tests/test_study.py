@@ -34,6 +34,7 @@ from optuna import logging
 from optuna import Study
 from optuna import Trial
 from optuna import TrialPruned
+from optuna.distributions import BaseDistribution
 from optuna.exceptions import DuplicatedStudyError
 from optuna.exceptions import ExperimentalWarning
 from optuna.study import StudyDirection
@@ -171,13 +172,13 @@ def test_optimize_with_direction() -> None:
     check_study(study)
 
     with pytest.raises(ValueError):
-        create_study(direction="test")  # type: ignore[arg-type]
+        create_study(direction="test")  # ty: ignore[invalid-argument-type]
 
     with pytest.raises(ValueError):
-        create_study(direction=["maximize", "minimize"])  # type: ignore [arg-type]
+        create_study(direction=["maximize", "minimize"])  # ty: ignore[invalid-argument-type]
 
     with pytest.raises(ValueError):
-        create_study(directions="minimize")  # type: ignore[arg-type]
+        create_study(directions="minimize")  # ty: ignore[invalid-argument-type]
 
 
 @pytest.mark.parametrize("n_trials", (0, 1, NUM_MINIMAL_TRIALS))
@@ -735,7 +736,7 @@ def test_enqueue_trial_with_non_dict_parameters(storage_mode: str) -> None:
         assert len(study.trials) == 0
 
         with pytest.raises(TypeError):
-            study.enqueue_trial(params=[17, 12])  # type: ignore[arg-type]
+            study.enqueue_trial(params=[17, 12])  # ty: ignore[invalid-argument-type]
 
 
 @pytest.mark.parametrize("storage_mode", STORAGE_MODES)
@@ -1179,6 +1180,7 @@ def test_log_completed_trial_skip_storage_access() -> None:
     # Create a trial to retrieve it as the `study.best_trial`.
     study.optimize(lambda _: 0.0, n_trials=1)
     frozen_trial = study.best_trial
+    assert frozen_trial.values is not None
 
     storage = study._storage
 
@@ -1280,7 +1282,7 @@ def test_best_trials() -> None:
     study.optimize(lambda t: [2, 2], n_trials=1)
     study.optimize(lambda t: [1, 1], n_trials=1)
     study.optimize(lambda t: [3, 1], n_trials=1)
-    assert {tuple(t.values) for t in study.best_trials} == {(1, 1), (2, 2)}
+    assert {tuple(t.values) for t in study.best_trials} == {(1, 1), (2, 2)}  # ty: ignore[invalid-argument-type]
 
 
 def test_best_trials_constrained_optimization() -> None:
@@ -1342,7 +1344,7 @@ def test_ask_enqueue_trial() -> None:
 
 
 def test_ask_fixed_search_space() -> None:
-    fixed_distributions = {
+    fixed_distributions: dict[str, BaseDistribution] = {
         "x": distributions.FloatDistribution(0, 1),
         "y": distributions.CategoricalDistribution(["bacon", "spam"]),
     }
@@ -1359,7 +1361,7 @@ def test_ask_fixed_search_space() -> None:
 # Deprecated distributions are internally converted to corresponding distributions.
 @pytest.mark.filterwarnings("ignore::FutureWarning")
 def test_ask_distribution_conversion() -> None:
-    fixed_distributions = {
+    fixed_distributions: dict[str, BaseDistribution] = {
         "ud": distributions.UniformDistribution(low=0, high=10),
         "dud": distributions.DiscreteUniformDistribution(low=0, high=10, q=2),
         "lud": distributions.LogUniformDistribution(low=1, high=10),
@@ -1391,7 +1393,7 @@ def test_ask_distribution_conversion() -> None:
 
 # It confirms that ask doesn't convert non-deprecated distributions.
 def test_ask_distribution_conversion_noop() -> None:
-    fixed_distributions = {
+    fixed_distributions: dict[str, BaseDistribution] = {
         "ud": distributions.FloatDistribution(low=0, high=10, log=False, step=None),
         "dud": distributions.FloatDistribution(low=0, high=10, log=False, step=2),
         "lud": distributions.FloatDistribution(low=1, high=10, log=True, step=None),

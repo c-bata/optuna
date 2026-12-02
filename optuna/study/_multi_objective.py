@@ -28,13 +28,16 @@ def _get_pareto_front_trials_by_trials(
     if len(trials) == 0:
         return []
 
-    if any(len(t.values) != len(directions) for t in trials):
+    if any(len(t.values) != len(directions) for t in trials):  # ty: ignore[invalid-argument-type]
         raise ValueError(
             "The number of the values and the number of the objectives must be identical."
         )
 
     loss_values = np.asarray(
-        [[_normalize_value(v, d) for v, d in zip(t.values, directions)] for t in trials]
+        [
+            [_normalize_value(v, d) for v, d in zip(t.values, directions)]  # ty: ignore[invalid-argument-type]
+            for t in trials
+        ]
     )
     on_front = _is_pareto_front(loss_values, assume_unique_lexsorted=False)
     return [t for t, is_pareto in zip(trials, on_front) if is_pareto]

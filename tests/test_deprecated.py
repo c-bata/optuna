@@ -53,7 +53,7 @@ def test_deprecation_decorator() -> None:
         return 10
 
     decorated_func = decorator_deprecation(_func)
-    assert decorated_func.__name__ == _func.__name__
+    assert decorated_func.__name__ == _func.__name__  # ty: ignore[missing-attribute]
     assert decorated_func.__doc__ == _deprecated._DEPRECATION_NOTE_TEMPLATE.format(
         d_ver=deprecated_version, r_ver=removed_version
     )
@@ -69,7 +69,7 @@ def test_deprecation_instance_method_decorator() -> None:
     assert callable(decorator_deprecation)
 
     decorated_method = decorator_deprecation(_Sample._method)
-    assert decorated_method.__name__ == _Sample._method.__name__
+    assert decorated_method.__name__ == _Sample._method.__name__  # ty: ignore[missing-attribute]
     assert decorated_method.__doc__ == _Sample._method_expected.__doc__
 
     with pytest.warns(FutureWarning):
@@ -134,7 +134,7 @@ def test_deprecation_text_specified(text: str | None) -> None:
         expected_func_doc += "\n\n    " + text + "\n"
     else:
         expected_func_doc += "\n\n\n"
-    assert decorated_func.__name__ == _func.__name__
+    assert decorated_func.__name__ == _func.__name__  # ty: ignore[missing-attribute]
     assert decorated_func.__doc__ == expected_func_doc
 
     with pytest.warns(FutureWarning) as record:
@@ -189,7 +189,7 @@ def test_deprecation_decorator_default_removed_version() -> None:
         return 10
 
     decorated_func = decorator_deprecation(_func)
-    assert decorated_func.__name__ == _func.__name__
+    assert decorated_func.__name__ == _func.__name__  # ty: ignore[missing-attribute]
     assert decorated_func.__doc__ == _deprecated._DEPRECATION_NOTE_TEMPLATE.format(
         d_ver=deprecated_version, r_ver=removed_version
     )

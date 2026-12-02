@@ -17,6 +17,8 @@ with try_import() as _imports:
     from matplotlib.dates import DateFormatter
     from matplotlib.figure import Figure
     from matplotlib.lines import Line2D
+    import matplotlib.patches
+    import matplotlib.ticker
     from mpl_toolkits.mplot3d.axes3d import Axes3D
 
     # TODO(ytknzw): Set precise version.

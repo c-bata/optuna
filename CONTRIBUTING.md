@@ -68,7 +68,7 @@ This command creates `.venv` and installs Optuna in editable mode.
 ### Checking the Format, Coding Style, and Type Hints
 
 Code is formatted with [ruff](https://docs.astral.sh/ruff/) and additional conventions are described in the [Wiki](https://github.com/optuna/optuna/wiki/Coding-Style-Conventions).
-Type hints, [PEP484](https://www.python.org/dev/peps/pep-0484/), are checked with [mypy](http://mypy-lang.org/).
+Type hints, [PEP484](https://www.python.org/dev/peps/pep-0484/), are checked with [ty](https://docs.astral.sh/ty/).
 
 You can check the format, coding style, and type hints by running the following commands:
 
@@ -77,7 +77,7 @@ uv sync --group checking
 
 uv run ruff check . --fix
 uv run ruff format .
-uv run mypy .
+uv run ty check
 ```
 
 You can use `pre-commit` to automatically check the format, coding style, and type hints before committing.

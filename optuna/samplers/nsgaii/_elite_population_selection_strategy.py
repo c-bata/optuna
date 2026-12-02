@@ -83,15 +83,15 @@ def _calc_crowding_distance(population: list[FrozenTrial]) -> defaultdict[int, f
     if len(population) == 0:
         return manhattan_distances
 
-    for i in range(len(population[0].values)):
-        population.sort(key=lambda x: x.values[i])
+    for i in range(len(population[0].values)):  # ty: ignore[invalid-argument-type]
+        population.sort(key=lambda x: x.values[i])  # ty: ignore[not-subscriptable]
 
         # If all trials in population have the same value in the i-th dimension, ignore the
         # objective dimension since it does not make difference.
-        if population[0].values[i] == population[-1].values[i]:
+        if population[0].values[i] == population[-1].values[i]:  # ty: ignore[not-subscriptable]
             continue
 
-        vs = [-float("inf")] + [trial.values[i] for trial in population] + [float("inf")]
+        vs = [-float("inf")] + [trial.values[i] for trial in population] + [float("inf")]  # ty: ignore[not-subscriptable]
 
         # Smallest finite value.
         v_min = next(x for x in vs if x != -float("inf"))

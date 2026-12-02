@@ -370,7 +370,7 @@ def _get_filtered_trials(
         if (
             math.isfinite(target(trial))
             if target is not None
-            else all(math.isfinite(v) for v in trial.values)
+            else all(math.isfinite(v) for v in trial.values)  # ty: ignore[not-iterable]
         )
     ]
 

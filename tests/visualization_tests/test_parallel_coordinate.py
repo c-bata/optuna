@@ -1023,6 +1023,8 @@ def test_nonfinite_removed(value: float) -> None:
 def test_nonfinite_multiobjective(objective: int, value: float) -> None:
     study = prepare_study_with_trials(n_objectives=2, value_for_first_trial=value)
     info = _get_parallel_coordinate_info(
-        study, target=lambda t: t.values[objective], target_name="Target Name"
+        study,
+        target=lambda t: t.values[objective],  # ty: ignore[not-subscriptable]
+        target_name="Target Name",
     )
     assert all(np.isfinite(info.dims_objectives[0].values))

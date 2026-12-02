@@ -114,7 +114,9 @@ class Matern52Kernel(torch.autograd.Function):
         return val
 
     @staticmethod
-    def backward(ctx: Any, grad: torch.Tensor) -> torch.Tensor:
+    def backward(  # ty: ignore[incompatible-method-override]
+        ctx: Any, grad: torch.Tensor
+    ) -> torch.Tensor:
         """
         Let x be squared_distance, f(x) be forward(ctx, x), and g(f) be a provided function, then
         deriv := df/dx, grad := dg/df, and deriv * grad = df/dx * dg/df = dg/dx.
@@ -303,7 +305,7 @@ class GPRegressor:
                     else torch.exp(raw_params_tensor[n_params + 1]) + minimum_noise
                 )
                 loss = -self.marginal_log_likelihood() - log_prior(self)
-                loss.backward()  # type: ignore
+                loss.backward()
                 # scipy.minimize requires all the gradients to be zero for termination.
                 raw_noise_var_grad = raw_params_tensor.grad[n_params + 1]  # type: ignore
                 assert not deterministic_objective or raw_noise_var_grad == 0

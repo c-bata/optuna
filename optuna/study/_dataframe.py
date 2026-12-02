@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import collections
 from typing import Any
+from typing import TYPE_CHECKING
 
 import optuna
 from optuna._imports import try_import
@@ -13,7 +14,7 @@ with try_import() as _imports:
     import pandas as pd
 
 # Required for type annotation in `Study.trials_dataframe`.
-if not _imports.is_successful():
+if not TYPE_CHECKING and not _imports.is_successful():
     pd = object  # NOQA
 
 __all__ = ["pd"]
@@ -21,7 +22,7 @@ __all__ = ["pd"]
 
 def _create_records_and_aggregate_column(
     study: "optuna.Study", attrs: tuple[str, ...]
-) -> tuple[list[dict[tuple[str, str], Any]], list[tuple[str, str]]]:
+) -> tuple[list[dict[tuple[str, Any], Any]], list[tuple[str, str]]]:
     attrs_to_df_columns: dict[str, str] = {}
     for attr in attrs:
         if attr.startswith("_"):
@@ -41,7 +42,7 @@ def _create_records_and_aggregate_column(
 
     records = []
     for trial in study.get_trials(deepcopy=False):
-        record = {}
+        record: dict[tuple[str, Any], Any] = {}
         for attr, df_column in attrs_to_df_columns.items():
             value = getattr(trial, attr)
             if isinstance(value, TrialState):

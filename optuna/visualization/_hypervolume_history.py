@@ -111,6 +111,7 @@ def _get_hypervolume_history_info(
             hypervolume_values.append(hypervolume)
             continue
 
+        assert trial.values is not None
         values_normalized = (signs * trial.values)[np.newaxis, :]
         if best_trials_values_normalized is not None:
             if (best_trials_values_normalized <= values_normalized).all(axis=1).any(axis=0):

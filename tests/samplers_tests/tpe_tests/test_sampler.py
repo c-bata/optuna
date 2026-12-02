@@ -14,6 +14,7 @@ import optuna
 from optuna import distributions
 from optuna.samplers import _tpe
 from optuna.samplers import TPESampler
+import optuna.samplers._tpe.sampler
 from optuna.study._constrained_optimization import _CONSTRAINTS_KEY
 from optuna.trial import Trial
 
@@ -1101,8 +1102,9 @@ def test_multivariate_default_value(
     multivariate: bool | None, multiobjective: bool, expected_multivariate: bool
 ) -> None:
     sampler = TPESampler(multivariate=multivariate, n_startup_trials=0)
+    directions: list[Literal["minimize", "maximize"]]
     if multiobjective:
-        directions: list[Literal["minimize", "maximize"]] = ["minimize", "minimize"]
+        directions = ["minimize", "minimize"]
         values = [0.0, 0.0]
     else:
         directions = ["minimize"]
@@ -1125,8 +1127,9 @@ def test_group_with_default_multivariate(multiobjective: bool) -> None:
         sampler = TPESampler(group=True, n_startup_trials=0)
 
     # ``group=True`` enables the multivariate TPE even for multi-objective optimization.
+    directions: list[Literal["minimize", "maximize"]]
     if multiobjective:
-        directions: list[Literal["minimize", "maximize"]] = ["minimize", "minimize"]
+        directions = ["minimize", "minimize"]
         values = [0.0, 0.0]
     else:
         directions = ["minimize"]

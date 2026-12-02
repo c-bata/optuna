@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 import optuna
+import optuna._hypervolume
 
 
 def _compute_hssp_truth_and_approx(test_case: np.ndarray, subset_size: int) -> tuple[float, float]:

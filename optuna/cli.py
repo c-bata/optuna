@@ -694,7 +694,7 @@ class _Ask(_BaseCommand):
 
         storage = _get_storage(parsed_args.storage, parsed_args.storage_class)
 
-        create_study_kwargs = {
+        create_study_kwargs: dict[str, Any] = {
             "storage": storage,
             "study_name": parsed_args.study_name,
             "load_if_exists": True,
