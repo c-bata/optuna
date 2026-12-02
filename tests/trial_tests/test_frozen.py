@@ -366,7 +366,7 @@ def test_create_trial_with_invalid_constraints() -> None:
             value=0.2,
             params={"x": 10},
             distributions={"x": FloatDistribution(5, 12)},
-            constraints={"cost": "foo"},  # type: ignore[dict-item]
+            constraints={"cost": "foo"},  # ty: ignore[invalid-argument-type]
         )
 
 
@@ -382,7 +382,7 @@ def test_create_trial_distribution_conversion() -> None:
         "ild": 1,
     }
 
-    fixed_distributions = {
+    fixed_distributions: dict[str, BaseDistribution] = {
         "ud": optuna.distributions.UniformDistribution(low=0, high=10),
         "dud": optuna.distributions.DiscreteUniformDistribution(low=0, high=10, q=2),
         "lud": optuna.distributions.LogUniformDistribution(low=1, high=10),
@@ -422,7 +422,7 @@ def test_create_trial_distribution_conversion_noop() -> None:
         "cd": "a",
     }
 
-    fixed_distributions = {
+    fixed_distributions: dict[str, BaseDistribution] = {
         "ud": optuna.distributions.FloatDistribution(low=0, high=10, log=False, step=None),
         "dud": optuna.distributions.FloatDistribution(low=0, high=10, log=False, step=2),
         "lud": optuna.distributions.FloatDistribution(low=1, high=10, log=True, step=None),

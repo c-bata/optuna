@@ -19,7 +19,7 @@ if TYPE_CHECKING:
     from optuna.distributions import BaseDistribution
 
 
-_SEARCH_SPACE = {
+_SEARCH_SPACE: dict[str, BaseDistribution] = {
     "x1": optuna.distributions.IntDistribution(0, 10),
     "x2": optuna.distributions.IntDistribution(1, 10, log=True),
     "x3": optuna.distributions.FloatDistribution(0, 10),

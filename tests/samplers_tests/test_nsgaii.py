@@ -650,9 +650,9 @@ def test_child_generation_strategy_invalid_value(
 ) -> None:
     with pytest.raises(ValueError):
         NSGAIIChildGenerationStrategy(
-            mutation=mutation,  # type: ignore[arg-type]
+            mutation=mutation,  # ty: ignore[invalid-argument-type]
             mutation_prob=mutation_prob,
-            crossover=crossover,  # type: ignore[arg-type]
+            crossover=crossover,  # ty: ignore[invalid-argument-type]
             crossover_prob=crossover_prob,
             swapping_prob=swapping_prob,
             rng=LazyRandomState(),
@@ -713,7 +713,7 @@ def test_child_generation_strategy_mutation() -> None:
         rng=LazyRandomState(seed=1),
     )
     study = MagicMock(spec=optuna.study.Study)
-    search_space = {
+    search_space: dict[str, BaseDistribution] = {
         "x": FloatDistribution(0, 10),
         "y": CategoricalDistribution([-1, 0, 1]),
     }
@@ -1005,7 +1005,10 @@ def test_crossover_invalid_population(crossover: BaseCrossover, population_size:
 def test_crossover_numerical_distribution(crossover: BaseCrossover) -> None:
     study = optuna.study.create_study()
     rng = np.random.RandomState()
-    search_space = {"x": FloatDistribution(1, 10), "y": IntDistribution(1, 10)}
+    search_space: dict[str, BaseDistribution] = {
+        "x": FloatDistribution(1, 10),
+        "y": IntDistribution(1, 10),
+    }
     numerical_transform = _SearchSpaceTransform(search_space)
     parent_params = np.array([[1.0, 2], [3.0, 4]])
 
@@ -1052,7 +1055,10 @@ def test_crossover_duplicated_param_values(crossover: BaseCrossover) -> None:
 
     study = optuna.study.create_study()
     rng = np.random.RandomState()
-    search_space = {"x": FloatDistribution(1, 10), "y": IntDistribution(1, 10)}
+    search_space: dict[str, BaseDistribution] = {
+        "x": FloatDistribution(1, 10),
+        "y": IntDistribution(1, 10),
+    }
     numerical_transform = _SearchSpaceTransform(search_space)
     parent_params = np.array([param_values, param_values])
 
@@ -1115,7 +1121,7 @@ def test_crossover_deterministic(
     def _normal(*args: Any, **kwargs: Any) -> Any:
         if kwargs.get("size") is None:
             return rand_value
-        return np.full(kwargs.get("size"), rand_value)
+        return np.full(kwargs["size"], rand_value)
 
     rng = Mock()
     rng.rand = Mock(side_effect=_rand)

@@ -9,6 +9,7 @@ import pytest
 
 import optuna
 from optuna import samplers
+from optuna.distributions import BaseDistribution
 from optuna.samplers._brute_force import _enumerate_candidates
 from optuna.samplers._brute_force import _TreeNode
 from optuna.samplers._brute_force import _UNEXPANDED_NODE
@@ -76,7 +77,9 @@ def template_trials_and_tree() -> tuple[list[optuna.trial.FrozenTrial], _TreeNod
     c_dist = optuna.distributions.IntDistribution(0, 1)
     trials = []
     for params in [{"a": 0, "b": 0.0}, {"a": 0, "b": 1.0}, {"a": 1, "b": 0.0, "c": 0}]:
-        dists = {k: {"a": a_dist, "b": b_dist, "c": c_dist}[k] for k in params}
+        dists: dict[str, BaseDistribution] = {
+            k: {"a": a_dist, "b": b_dist, "c": c_dist}[k] for k in params
+        }
         s = optuna.trial.TrialState.COMPLETE
         trials.append(optuna.create_trial(state=s, value=0.0, params=params, distributions=dists))
     a_cargs = (a_dist.low, a_dist.high, a_dist.step)

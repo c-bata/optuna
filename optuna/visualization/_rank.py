@@ -286,6 +286,7 @@ def _get_rank_subplot(
         lines += [f"{k}: {v}" for k, v in trial.params.items()]
         lines += [f"<b>{target_name}: {target_value}</b>"]
         if print_raw_objectives:
+            assert trial.values is not None
             lines += [f"Objective #{i}: {v}" for i, v in enumerate(trial.values)]
         return "<br>".join(lines)
 

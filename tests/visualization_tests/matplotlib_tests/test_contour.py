@@ -7,7 +7,7 @@ from optuna.visualization.matplotlib._contour import _interpolate_zmap
 def test_create_zmap() -> None:
     x_values = np.arange(10)
     y_values = np.arange(10)
-    z_values = list(np.random.rand(10))
+    z_values = np.random.rand(10).tolist()
 
     # we are testing for exact placement of z_values
     # so also passing x_values and y_values as xi and yi

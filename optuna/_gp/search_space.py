@@ -181,8 +181,12 @@ def _sample_normalized_params(
     # Without threading.Lock, ValueError exceptions are raised in Sobol engine as discussed in
     # https://github.com/optuna/optunahub-registry/pull/168#pullrequestreview-2404054969
     with _threading_lock:
-        qmc_engine = qmc.Sobol(dim, scramble=True, seed=rng.randint(np.iinfo(np.int32).max))
-    param_values = qmc_engine.random(n)
+        qmc_engine = qmc.Sobol(
+            dim,  # ty: ignore[invalid-argument-type]
+            scramble=True,
+            seed=rng.randint(np.iinfo(np.int32).max),
+        )
+    param_values = qmc_engine.random(n)  # ty: ignore[invalid-argument-type]
 
     for i in range(dim):
         if scale_types[i] == _ScaleType.CATEGORICAL:

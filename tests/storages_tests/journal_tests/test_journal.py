@@ -74,7 +74,10 @@ class JournalLogStorageSupplier:
             raise RuntimeError(f"Unknown log storage type: {self.storage_type}")
 
     def __exit__(
-        self, exc_type: type[BaseException], exc_val: BaseException, exc_tb: TracebackType
+        self,
+        exc_type: type[BaseException] | None,
+        exc_val: BaseException | None,
+        exc_tb: TracebackType | None,
     ) -> None:
         if self.tempfile:
             self.tempfile.close()
@@ -300,11 +303,11 @@ def test_raise_error_for_deprecated_class_import_from_journal() -> None:
     # TODO(nabenabe0928): Remove this test once deprecated objects, e.g., JournalFileStorage,
     # are removed.
     with pytest.raises(AttributeError):
-        journal.JournalFileStorage  # type: ignore[attr-defined]
+        journal.JournalFileStorage  # ty: ignore[missing-attribute]
     with pytest.raises(AttributeError):
-        journal.JournalRedisStorage  # type: ignore[attr-defined]
+        journal.JournalRedisStorage  # ty: ignore[missing-attribute]
     with pytest.raises(AttributeError):
-        journal.BaseJournalLogStorage  # type: ignore[attr-defined]
+        journal.BaseJournalLogStorage  # ty: ignore[missing-attribute]
 
 
 @pytest.mark.parametrize("log_storage_type", ("file_with_open_lock", "file_with_link_lock"))

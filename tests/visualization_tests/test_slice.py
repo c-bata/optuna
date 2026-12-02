@@ -38,7 +38,7 @@ def _create_study_with_failed_trial() -> Study:
 
 def _create_study_with_log_scale_and_str_category_2d() -> Study:
     study = create_study()
-    distributions = {
+    distributions: dict[str, BaseDistribution] = {
         "param_a": FloatDistribution(1e-7, 1e-2, log=True),
         "param_b": CategoricalDistribution(["100", "101"]),
     }
@@ -394,7 +394,7 @@ def test_get_slice_plot_info_nonfinite_multiobjective(objective: int, value: flo
     info = _get_slice_plot_info(
         study,
         params=["param_b", "param_d"],
-        target=lambda t: t.values[objective],
+        target=lambda t: t.values[objective],  # ty: ignore[not-subscriptable]
         target_name="Target Name",
     )
     assert info == _SlicePlotInfo(

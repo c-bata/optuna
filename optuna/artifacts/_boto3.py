@@ -78,7 +78,7 @@ class Boto3ArtifactStore:
             raise
         body = obj.get("Body")
         assert body is not None
-        return body
+        return body  # ty: ignore[invalid-explicit-return]
 
     def write(self, artifact_id: str, content_body: BinaryIO) -> None:
         fsrc: BinaryIO = content_body

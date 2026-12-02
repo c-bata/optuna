@@ -104,8 +104,8 @@ def _get_timeline_plot(info: _TimelineInfo) -> "Axes":
     # Officially, ax.set_xlim expects arguments right and left to be float,
     # but ax.barh() accepts datetime, so we leave the type as datetime.
     ax.set_xlim(
-        right=last_complete_time + margin,  # type: ignore[arg-type]
-        left=first_start_time - margin,  # type: ignore[arg-type]
+        right=last_complete_time + margin,  # ty: ignore[invalid-argument-type]
+        left=first_start_time - margin,  # ty: ignore[invalid-argument-type]
     )
     ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
     ax.xaxis.set_major_formatter(DateFormatter("%H:%M:%S"))  # type: ignore[no-untyped-call]

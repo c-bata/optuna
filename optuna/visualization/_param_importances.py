@@ -106,7 +106,7 @@ def _get_importances_infos(
                 study,
                 evaluator,
                 params,
-                target=lambda t: t.values[objective_id],
+                target=lambda t: t.values[objective_id],  # ty: ignore[not-subscriptable]
                 target_name=target_name,
             )
             for objective_id, target_name in enumerate(target_names)

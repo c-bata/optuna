@@ -6,6 +6,7 @@ import copy
 import json
 import threading
 from typing import Any
+from typing import cast
 from typing import TYPE_CHECKING
 import uuid
 
@@ -40,6 +41,11 @@ def create_insecure_channel(host: str, port: int) -> grpc.Channel:
     return grpc.insecure_channel(
         f"{host}:{port}", options=[("grpc.max_receive_message_length", -1)]
     )
+
+
+def _status_code(e: grpc.RpcError) -> grpc.StatusCode:
+    # Exceptions raised by gRPC stubs implement both `grpc.RpcError` and `grpc.Call`.
+    return cast("grpc.Call", e).code()
 
 
 @experimental_class("4.2.0")
@@ -125,7 +131,7 @@ class GrpcStorageProxy(BaseStorage):
         try:
             response = self._stub.CreateNewStudy(request)
         except grpc.RpcError as e:
-            if e.code() == grpc.StatusCode.ALREADY_EXISTS:
+            if _status_code(e) == grpc.StatusCode.ALREADY_EXISTS:
                 raise DuplicatedStudyError from e
             raise
         return response.study_id
@@ -135,7 +141,7 @@ class GrpcStorageProxy(BaseStorage):
         try:
             self._stub.DeleteStudy(request)
         except grpc.RpcError as e:
-            if e.code() == grpc.StatusCode.NOT_FOUND:
+            if _status_code(e) == grpc.StatusCode.NOT_FOUND:
                 raise KeyError from e
             raise
         # TODO(c-bata): Fix a cache invalidation issue when using SQLite3
@@ -149,7 +155,7 @@ class GrpcStorageProxy(BaseStorage):
         try:
             self._stub.SetStudyUserAttribute(request)
         except grpc.RpcError as e:
-            if e.code() == grpc.StatusCode.NOT_FOUND:
+            if _status_code(e) == grpc.StatusCode.NOT_FOUND:
                 raise KeyError from e
             raise
 
@@ -160,7 +166,7 @@ class GrpcStorageProxy(BaseStorage):
         try:
             self._stub.SetStudySystemAttribute(request)
         except grpc.RpcError as e:
-            if e.code() == grpc.StatusCode.NOT_FOUND:
+            if _status_code(e) == grpc.StatusCode.NOT_FOUND:
                 raise KeyError from e
             raise
 
@@ -169,7 +175,7 @@ class GrpcStorageProxy(BaseStorage):
         try:
             response = self._stub.GetStudyIdFromName(request)
         except grpc.RpcError as e:
-            if e.code() == grpc.StatusCode.NOT_FOUND:
+            if _status_code(e) == grpc.StatusCode.NOT_FOUND:
                 raise KeyError from e
             raise
         return response.study_id
@@ -179,7 +185,7 @@ class GrpcStorageProxy(BaseStorage):
         try:
             response = self._stub.GetStudyNameFromId(request)
         except grpc.RpcError as e:
-            if e.code() == grpc.StatusCode.NOT_FOUND:
+            if _status_code(e) == grpc.StatusCode.NOT_FOUND:
                 raise KeyError from e
             raise
         return response.study_name
@@ -189,7 +195,7 @@ class GrpcStorageProxy(BaseStorage):
         try:
             response = self._stub.GetStudyDirections(request)
         except grpc.RpcError as e:
-            if e.code() == grpc.StatusCode.NOT_FOUND:
+            if _status_code(e) == grpc.StatusCode.NOT_FOUND:
                 raise KeyError from e
             raise
         return [
@@ -202,7 +208,7 @@ class GrpcStorageProxy(BaseStorage):
         try:
             response = self._stub.GetStudyUserAttributes(request)
         except grpc.RpcError as e:
-            if e.code() == grpc.StatusCode.NOT_FOUND:
+            if _status_code(e) == grpc.StatusCode.NOT_FOUND:
                 raise KeyError from e
             raise
         return {key: json.loads(value) for key, value in response.user_attributes.items()}
@@ -212,7 +218,7 @@ class GrpcStorageProxy(BaseStorage):
         try:
             response = self._stub.GetStudySystemAttributes(request)
         except grpc.RpcError as e:
-            if e.code() == grpc.StatusCode.NOT_FOUND:
+            if _status_code(e) == grpc.StatusCode.NOT_FOUND:
                 raise KeyError from e
             raise
         return {key: json.loads(value) for key, value in response.system_attributes.items()}
@@ -251,7 +257,7 @@ class GrpcStorageProxy(BaseStorage):
         try:
             response = self._stub.CreateNewTrial(request)
         except grpc.RpcError as e:
-            if e.code() == grpc.StatusCode.NOT_FOUND:
+            if _status_code(e) == grpc.StatusCode.NOT_FOUND:
                 raise KeyError from e
             raise
         return response.trial_id
@@ -272,11 +278,11 @@ class GrpcStorageProxy(BaseStorage):
         try:
             self._stub.SetTrialParameter(request)
         except grpc.RpcError as e:
-            if e.code() == grpc.StatusCode.NOT_FOUND:
+            if _status_code(e) == grpc.StatusCode.NOT_FOUND:
                 raise KeyError from e
-            elif e.code() == grpc.StatusCode.FAILED_PRECONDITION:
+            elif _status_code(e) == grpc.StatusCode.FAILED_PRECONDITION:
                 raise UpdateFinishedTrialError from e
-            elif e.code() == grpc.StatusCode.INVALID_ARGUMENT:
+            elif _status_code(e) == grpc.StatusCode.INVALID_ARGUMENT:
                 raise ValueError from e
             else:
                 raise
@@ -292,9 +298,9 @@ class GrpcStorageProxy(BaseStorage):
         try:
             response = self._stub.SetTrialStateValues(request)
         except grpc.RpcError as e:
-            if e.code() == grpc.StatusCode.NOT_FOUND:
+            if _status_code(e) == grpc.StatusCode.NOT_FOUND:
                 raise KeyError from e
-            elif e.code() == grpc.StatusCode.FAILED_PRECONDITION:
+            elif _status_code(e) == grpc.StatusCode.FAILED_PRECONDITION:
                 raise UpdateFinishedTrialError from e
             else:
                 raise
@@ -310,9 +316,9 @@ class GrpcStorageProxy(BaseStorage):
         try:
             self._stub.SetTrialIntermediateValue(request)
         except grpc.RpcError as e:
-            if e.code() == grpc.StatusCode.NOT_FOUND:
+            if _status_code(e) == grpc.StatusCode.NOT_FOUND:
                 raise KeyError from e
-            elif e.code() == grpc.StatusCode.FAILED_PRECONDITION:
+            elif _status_code(e) == grpc.StatusCode.FAILED_PRECONDITION:
                 raise UpdateFinishedTrialError from e
             else:
                 raise
@@ -324,9 +330,9 @@ class GrpcStorageProxy(BaseStorage):
         try:
             self._stub.SetTrialUserAttribute(request)
         except grpc.RpcError as e:
-            if e.code() == grpc.StatusCode.NOT_FOUND:
+            if _status_code(e) == grpc.StatusCode.NOT_FOUND:
                 raise KeyError from e
-            elif e.code() == grpc.StatusCode.FAILED_PRECONDITION:
+            elif _status_code(e) == grpc.StatusCode.FAILED_PRECONDITION:
                 raise UpdateFinishedTrialError from e
             else:
                 raise
@@ -338,9 +344,9 @@ class GrpcStorageProxy(BaseStorage):
         try:
             self._stub.SetTrialSystemAttribute(request)
         except grpc.RpcError as e:
-            if e.code() == grpc.StatusCode.NOT_FOUND:
+            if _status_code(e) == grpc.StatusCode.NOT_FOUND:
                 raise KeyError from e
-            elif e.code() == grpc.StatusCode.FAILED_PRECONDITION:
+            elif _status_code(e) == grpc.StatusCode.FAILED_PRECONDITION:
                 raise UpdateFinishedTrialError from e
             else:
                 raise
@@ -352,7 +358,7 @@ class GrpcStorageProxy(BaseStorage):
         try:
             response = self._stub.GetTrialIdFromStudyIdTrialNumber(request)
         except grpc.RpcError as e:
-            if e.code() == grpc.StatusCode.NOT_FOUND:
+            if _status_code(e) == grpc.StatusCode.NOT_FOUND:
                 raise KeyError from e
             raise
         return response.trial_id
@@ -362,7 +368,7 @@ class GrpcStorageProxy(BaseStorage):
         try:
             response = self._stub.GetTrial(request)
         except grpc.RpcError as e:
-            if e.code() == grpc.StatusCode.NOT_FOUND:
+            if _status_code(e) == grpc.StatusCode.NOT_FOUND:
                 raise KeyError from e
             raise
         return grpc_servicer._from_proto_trial(response.trial)
@@ -414,7 +420,7 @@ class GrpcClientCache:
         try:
             res = self.grpc_client.GetTrials(req)
         except grpc.RpcError as e:
-            if e.code() == grpc.StatusCode.NOT_FOUND:
+            if _status_code(e) == grpc.StatusCode.NOT_FOUND:
                 self.studies.pop(study_id, None)
                 raise KeyError from e
             raise

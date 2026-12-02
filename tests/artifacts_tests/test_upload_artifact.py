@@ -177,14 +177,14 @@ def test_upload_artifact_with_positional_args(
         artifact_id = upload_artifact(trial, file_path, artifact_store)  # type: ignore
     _validate(artifact_id=artifact_id)
     with pytest.warns(FutureWarning):
-        artifact_id = upload_artifact(
+        artifact_id = upload_artifact(  # ty: ignore[missing-argument]
             trial,  # type: ignore
             file_path,
             artifact_store=artifact_store,
         )
     _validate(artifact_id=artifact_id)
     with pytest.warns(FutureWarning):
-        artifact_id = upload_artifact(
+        artifact_id = upload_artifact(  # ty: ignore[missing-argument]
             trial,  # type: ignore
             file_path=file_path,
             artifact_store=artifact_store,

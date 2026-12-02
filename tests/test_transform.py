@@ -159,7 +159,7 @@ def test_search_space_transform_values_categorical(
 
 
 def test_search_space_transform_untransform_params() -> None:
-    search_space = {
+    search_space: dict[str, BaseDistribution] = {
         "x0": CategoricalDistribution(["corge"]),
         "x1": CategoricalDistribution(["foo", "bar", "baz", "qux"]),
         "x2": CategoricalDistribution(["quux", "quuz"]),

@@ -10,6 +10,7 @@ import subprocess
 from subprocess import CalledProcessError
 import tempfile
 from typing import Any
+from typing import cast
 from unittest.mock import MagicMock
 from unittest.mock import patch
 
@@ -1180,7 +1181,7 @@ def test_ask(
             output = str(subprocess.check_output(args).decode().strip())
             ret = output.split(maxsplit=1)
             assert len(ret) == 2
-            trial = [{"number": ret[0], "params": ret[1]}]
+            trial = cast(Any, [{"number": ret[0], "params": ret[1]}])
 
         if output_format in ("table", "value"):
             assert len(trial) == 1
@@ -1237,7 +1238,7 @@ def test_ask_flatten(
             output = str(subprocess.check_output(args).decode().strip())
             ret = output.split(maxsplit=2)
             assert len(ret) == 3
-            trial = [{"number": ret[0], "params_x": ret[1], "params_y": ret[2]}]
+            trial = cast(Any, [{"number": ret[0], "params_x": ret[1], "params_y": ret[2]}])
 
         if output_format in ("table", "value"):
             assert len(trial) == 1
@@ -1277,7 +1278,7 @@ def test_ask_empty_search_space(output_format: str) -> None:
             output = str(subprocess.check_output(args).decode().strip())
             ret = output.split(maxsplit=1)
             assert len(ret) == 2
-            trial = [{"number": ret[0], "params": ret[1]}]
+            trial = cast(Any, [{"number": ret[0], "params": ret[1]}])
 
         if output_format in ("table", "value"):
             assert len(trial) == 1
@@ -1314,7 +1315,7 @@ def test_ask_empty_search_space_flatten(output_format: str) -> None:
             trial = _get_output(args, output_format or "json")
         else:
             output = str(subprocess.check_output(args).decode().strip())
-            trial = [{"number": output}]
+            trial = cast(Any, [{"number": output}])
 
         if output_format in ("table", "value"):
             assert len(trial) == 1

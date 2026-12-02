@@ -128,7 +128,7 @@ def test_filter_inf_trials_multiobjective(
     )
 
     def _target(t: FrozenTrial) -> float:
-        return t.values[objective_selected]
+        return t.values[objective_selected]  # ty: ignore[not-subscriptable]
 
     trials = _filter_nonfinite(study.get_trials(states=(TrialState.COMPLETE,)), target=_target)
     assert len(trials) == expected

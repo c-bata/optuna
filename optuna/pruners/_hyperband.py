@@ -317,7 +317,7 @@ class HyperbandPruner(BasePruner):
                 # `_BracketStudy`.
                 self._study.stop()
 
-            def __getattribute__(self, attr_name):  # type: ignore
+            def __getattribute__(self, attr_name):
                 if attr_name not in _BracketStudy._VALID_ATTRS:
                     raise AttributeError(f"_BracketStudy does not have attribute of '{attr_name}'")
                 else:

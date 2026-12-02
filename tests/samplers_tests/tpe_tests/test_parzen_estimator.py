@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 
 from optuna import distributions
+from optuna.distributions import BaseDistribution
 from optuna.samplers._tpe.parzen_estimator import _ParzenEstimator
 from optuna.samplers._tpe.parzen_estimator import _ParzenEstimatorParameters
 from optuna.samplers._tpe.probability_distributions import _BatchedCategoricalDistributions
@@ -29,7 +30,7 @@ def assert_distribution_almost_equal(
             np.testing.assert_almost_equal(np.array(field1), np.array(field2))
 
 
-SEARCH_SPACE = {
+SEARCH_SPACE: dict[str, BaseDistribution] = {
     "a": distributions.FloatDistribution(1.0, 100.0),
     "b": distributions.FloatDistribution(1.0, 100.0, log=True),
     "c": distributions.FloatDistribution(1.0, 100.0, step=3.0),

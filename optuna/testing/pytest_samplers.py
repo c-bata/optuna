@@ -247,7 +247,7 @@ class BasicSamplerTestCase(_BaseSamplerTestCase):
         assert trial_params["y"] == fixed_params["y"]
 
     def test_sample_single_distribution(self, sampler: Callable[[], BaseSampler]) -> None:
-        relative_search_space = {
+        relative_search_space: dict[str, BaseDistribution] = {
             "a": CategoricalDistribution([1]),
             "b": IntDistribution(low=1, high=1),
             "c": IntDistribution(low=1, high=1, log=True),

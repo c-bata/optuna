@@ -2,6 +2,8 @@ import numpy as np
 import pytest
 
 import optuna
+import optuna._hypervolume
+import optuna.study._multi_objective
 
 
 def _shuffle_and_filter_sols(

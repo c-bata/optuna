@@ -64,7 +64,8 @@ def _gradient_ascent_batched(
         x_tensor = torch.from_numpy(next_params).requires_grad_(True)
         neg_fvals = -acqf.eval_acqf(x_tensor)
         neg_fvals.sum().backward()  # type: ignore[no-untyped-call]
-        grads = x_tensor.grad.detach().numpy()  # type: ignore[union-attr]
+        assert x_tensor.grad is not None
+        grads = x_tensor.grad.detach().numpy()
         neg_fvals_ = np.atleast_1d(neg_fvals.detach().numpy())
         # Flip sign because scipy minimizes functions.
         # Let the scaled acqf be g(x) and the acqf be f(sx), then dg/dx = df/dx * s.
